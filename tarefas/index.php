@@ -37,8 +37,12 @@ require '../includes/header.php'; ?>
                     <td><?= date('d/m/Y', strtotime($t['prazo'])) ?></td>
                     <td><?= $t['prioridade'] ?></td>
                     <td><?= $t['status'] ?></td>
-                    <td><a class="btn gray" href="form.php?id=<?= $t['id'] ?>">Editar</a> <a class="btn red"
-                            href="excluir.php?id=<?= $t['id'] ?>">Excluir</a></td>
+                    <td><a class="btn gray" href="form.php?id=<?= $t['id'] ?>">Editar</a> <a class="btn red" <a
+                            href="excluir.php?id=<?php echo $t['id']; ?>"
+                            onclick="return confirmarExclusao('<?php echo addslashes($t['titulo']  ); ?>')">
+                            Excluir
+                        </a>
+
                 </tr><?php endforeach; ?>
         </table>
     </div>

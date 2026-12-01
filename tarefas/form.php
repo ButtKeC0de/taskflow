@@ -1,6 +1,6 @@
 <?php require '../config/database.php';
 $id = (int) ($_GET['id'] ?? 0);
-$t = ['titulo' => '', 'descricao' => '', 'responsavel' => '', 'categoria' => 'Geral', 'prazo' => date('Y-m-d'), 'prioridade' => 'Média', 'status' => 'Pendente'];
+$t = ['titulo' => '', 'descricao' => '', 'responsavel' => '', 'categoria' => 'Geral', 'prazo' => date('d-m-Y'), 'prioridade' => 'Média', 'status' => 'Pendente'];
 if ($id) {
     $q = $pdo->prepare('SELECT * FROM tarefas WHERE id=?');
     $q->execute([$id]);
